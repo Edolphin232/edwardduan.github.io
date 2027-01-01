@@ -114,5 +114,6 @@ h2 {
   .intro-photo img { width: 140px; height: 140px; }
   .pub { grid-template-columns: 1fr; gap: 14px; }
   .nav-links a { margin-left: 12px; font-size: 14px; }
+  .nav-links a[href="#about"] { display: none; } /* the name links to the top */
   .jobs li { flex-direction: column; }
 }
