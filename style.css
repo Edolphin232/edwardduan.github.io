@@ -4,7 +4,6 @@
   --muted: #5f6670;
   --line: #e6e8eb;
   --accent: #b31b1b; /* Cornell carnelian */
-  --card: #f7f8f9;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -13,7 +12,6 @@
     --muted: #9aa1ab;
     --line: #2a2d33;
     --accent: #ef6b6b;
-    --card: #1a1c20;
   }
 }
 
@@ -39,14 +37,17 @@ a:hover { text-decoration: underline; }
   border-bottom: 1px solid var(--line);
 }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-.brand { color: var(--fg); font-weight: 600; }
+.brand { color: var(--fg); font-weight: 600; white-space: nowrap; }
 .nav-links a { color: var(--muted); margin-left: 22px; font-size: 15px; }
 .nav-links a:hover { color: var(--fg); text-decoration: none; }
 
 /* intro */
 .intro {
-  display: grid; grid-template-columns: 1fr 220px; gap: 40px;
-  align-items: center; padding: 56px 0 40px;
+  padding: 56px 0 40px;
+}
+.intro-text { max-width: 640px; }
+.intro:has(.intro-photo) {
+  display: grid; grid-template-columns: 1fr 220px; gap: 40px; align-items: center;
 }
 h1 {
   font-family: "Source Serif 4", Georgia, serif;
@@ -55,12 +56,8 @@ h1 {
 .role { color: var(--muted); margin: 0 0 18px; font-weight: 500; }
 .intro p { margin: 0 0 14px; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px !important; font-weight: 500; }
-.intro-photo img, .photo-placeholder {
+.intro-photo img {
   width: 220px; height: 220px; border-radius: 50%; object-fit: cover; display: block;
-}
-.photo-placeholder {
-  display: grid; place-items: center;
-  background: var(--card); border: 2px dashed var(--line); color: var(--muted);
 }
 
 /* sections */
@@ -94,23 +91,28 @@ h2 {
   font-style: normal; font-size: 12px; font-weight: 600; color: var(--accent);
   border: 1px solid currentColor; border-radius: 99px; padding: 0 8px; margin-left: 6px;
 }
-.links-row { margin: 0 0 6px; font-size: 14.5px; }
-.links-row a + a::before { content: "/"; color: var(--line); margin: 0 8px; }
+.links-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 10px; font-size: 13px; line-height: 1.5; }
+.links-row > * { border: 1px solid currentColor; border-radius: 4px; padding: 3px 10px; }
+.links-row a:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); text-decoration: none; }
+.links-row span { color: var(--muted); }
 .blurb { margin: 0; font-size: 15px; }
+.pub h3 sup { font-size: .7em; line-height: 0; }
+
+/* experience */
+.jobs { list-style: none; margin: 16px 0 0; padding: 0; }
+.jobs li { display: flex; justify-content: space-between; gap: 4px 24px; padding: 10px 0; }
+.jobs strong { display: block; font-weight: 600; }
+.jobs span { color: var(--muted); font-size: 15px; }
+.jobs .when { white-space: nowrap; }
 
 .footer { color: var(--muted); font-size: 14px; padding: 32px 20px 48px; }
 
 @media (max-width: 680px) {
-  .intro { grid-template-columns: 1fr; padding-top: 32px; gap: 24px; }
+  .intro { padding-top: 32px; }
+  .intro:has(.intro-photo) { grid-template-columns: 1fr; gap: 24px; }
   .intro-photo { order: -1; }
-  .intro-photo img, .photo-placeholder { width: 140px; height: 140px; }
+  .intro-photo img { width: 140px; height: 140px; }
   .pub { grid-template-columns: 1fr; gap: 14px; }
-  .nav-links a { margin-left: 14px; }
+  .nav-links a { margin-left: 12px; font-size: 14px; }
+  .jobs li { flex-direction: column; }
 }
-
-/* fallback when a thumbnail can't load */
-.pub-thumb.noimg {
-  display: grid; place-items: center; background: var(--card);
-  color: var(--muted); font-size: 13px; font-weight: 500;
-}
-.pub-thumb.noimg::after { content: "Project preview"; }
